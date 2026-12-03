@@ -1,0 +1,119 @@
+/* Speaker Sprites */
+
+#speaker_sprites_overlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: calc((100vw - var(--sheldWidth)) / 2);
+    max-width: 90vh;
+    max-height: 90vh;
+    height: auto;
+    object-fit: contain;
+    object-position: bottom center;
+    padding: 0;
+    margin: 0;
+    z-index: 2; /* same layer as .expression-holder; below #sheld (z-index 30) */
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+    filter: drop-shadow(2px 2px 2px #51515199);
+}
+
+#speaker_sprites_overlay.ss-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Sized and placed from the rect of #expression-holder (inline left/top/width/height). */
+#speaker_sprites_overlay.ss-layout-holder {
+    max-width: none;
+    max-height: none;
+}
+
+/* Visual Novel wrapper is showing: centre the overlay. */
+#speaker_sprites_overlay.ss-layout-vn {
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: 90vw;
+    height: min(90vh, calc(100vh - var(--topBarBlockSize)));
+}
+
+body.speaker-sprites-overlay-on.speaker-sprites-hide-original #expression-holder img.expression,
+body.speaker-sprites-overlay-on.speaker-sprites-hide-original #visual-novel-wrapper .expression-holder img.expression {
+    opacity: 0 !important;
+}
+
+/* Settings panel */
+.speaker_sprites_settings .ss-hint {
+    display: block;
+    opacity: 0.8;
+    margin: 4px 0 8px;
+}
+
+.speaker_sprites_settings .ss-block {
+    margin: 8px 0;
+}
+
+.speaker_sprites_settings .ss-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.speaker_sprites_settings .ss-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1fr 1.6fr 36px;
+    gap: 4px;
+    align-items: center;
+}
+
+.speaker_sprites_settings .ss-row-head {
+    font-size: 0.8em;
+    opacity: 0.75;
+    margin-top: 6px;
+}
+
+.speaker_sprites_settings .ss-row .text_pole {
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+}
+
+.speaker_sprites_settings .ss-remove {
+    justify-content: center;
+    padding: 4px;
+    margin: 0;
+}
+
+.speaker_sprites_settings .ss-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.speaker_sprites_settings .ss-default-grid {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 8px;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.speaker_sprites_settings .ss-default-grid .text_pole {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .speaker_sprites_settings .ss-row {
+        grid-template-columns: 1fr;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--SmartThemeBorderColor, #8888);
+    }
+
+    .speaker_sprites_settings .ss-row-head {
+        display: none;
+    }
+}

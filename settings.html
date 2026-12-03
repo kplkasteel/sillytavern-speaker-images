@@ -1,0 +1,103 @@
+<div id="speaker_sprites_settings" class="speaker_sprites_settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>Speaker Sprites</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+
+        <div class="inline-drawer-content">
+            <small class="ss-hint">
+                Watches each reply (including while it streams) for speaker labels at the start of a line, such as
+                <code>Alice:</code>, <code>**Alice:**</code>, <code>**Alice**:</code> or <code>[Alice]:</code>.
+                The last matching label is the active speaker, and its image is shown. Replies with no known label keep the previous image.
+            </small>
+
+            <label class="checkbox_label" for="speaker_sprites_enabled">
+                <input id="speaker_sprites_enabled" type="checkbox">
+                <span>Enable</span>
+            </label>
+
+            <label class="checkbox_label" for="speaker_sprites_case_insensitive">
+                <input id="speaker_sprites_case_insensitive" type="checkbox">
+                <span>Case-insensitive speaker matching</span>
+            </label>
+
+            <div class="ss-block">
+                <label for="speaker_sprites_mode">Image mode</label>
+                <select id="speaker_sprites_mode" class="text_pole">
+                    <option value="expression">Expression sprites (runs /costume and /expression-set)</option>
+                    <option value="overlay">Overlay image (custom URL on top of the sprite)</option>
+                </select>
+                <small class="ss-hint" id="speaker_sprites_mode_hint"></small>
+            </div>
+
+            <label class="checkbox_label ss-overlay-only" for="speaker_sprites_hide_original">
+                <input id="speaker_sprites_hide_original" type="checkbox">
+                <span>Overlay mode: hide the original expression sprite while the overlay is shown</span>
+            </label>
+
+            <div class="ss-block">
+                <label for="speaker_sprites_throttle">Streaming check interval (ms)</label>
+                <input id="speaker_sprites_throttle" class="text_pole" type="number" min="50" max="2000" step="10">
+            </div>
+
+            <hr>
+
+            <div class="ss-block">
+                <b>Speakers</b>
+                <small class="ss-hint">
+                    Only names listed here are recognised as speakers. Put several names or aliases in the first column separated by commas.
+                    Sprite folder / Expression are used in expression mode (leave Expression blank to let the Character Expressions classifier choose;
+                    start it with <code>sprite:</code> to pick one exact sprite file). Image URL is used in overlay mode.
+                </small>
+                <div class="ss-row ss-row-head">
+                    <span>Speaker name(s)</span>
+                    <span>Sprite folder / costume</span>
+                    <span>Expression</span>
+                    <span>Image URL</span>
+                    <span></span>
+                </div>
+                <div id="speaker_sprites_rows" class="ss-rows"></div>
+                <div class="ss-actions">
+                    <div id="speaker_sprites_add" class="menu_button menu_button_icon">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add speaker</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="ss-block">
+                <b>Default (used before any speaker has been detected in a chat)</b>
+                <div class="ss-default-grid">
+                    <label for="speaker_sprites_default_folder">Sprite folder</label>
+                    <input id="speaker_sprites_default_folder" class="text_pole" type="text" placeholder="optional">
+                    <label for="speaker_sprites_default_expression">Expression</label>
+                    <input id="speaker_sprites_default_expression" class="text_pole" type="text" placeholder="optional">
+                    <label for="speaker_sprites_default_image">Image URL</label>
+                    <input id="speaker_sprites_default_image" class="text_pole" type="text" placeholder="optional">
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="ss-block">
+                <b>Test</b>
+                <textarea id="speaker_sprites_test_input" class="text_pole" rows="3" placeholder="Paste some reply text to see which speaker would be detected"></textarea>
+                <small>Detected speaker: <span id="speaker_sprites_test_result">-</span></small>
+            </div>
+
+            <div class="ss-actions">
+                <div id="speaker_sprites_redetect" class="menu_button menu_button_icon" title="Re-read the last character message and apply its speaker">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Re-detect from last message</span>
+                </div>
+                <div id="speaker_sprites_clear_costume" class="menu_button menu_button_icon" title="Runs /costume with no argument to remove the sprite folder override for the current character">
+                    <i class="fa-solid fa-eraser"></i>
+                    <span>Clear costume override</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
